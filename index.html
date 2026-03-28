@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Boda | Ana & Carlos</title>
+    
+    <!-- Meta tags para redes sociales (Open Graph) -->
+    <meta property="og:title" content="Nuestra Boda | Ana & Carlos">
+    <meta property="og:description" content="¡Nos casamos! Estás cordialmente invitado a celebrar con nosotros este día tan especial. Entra para ver todos los detalles.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80">
+    <meta property="og:url" content="https://tuboda-ejemplo.com">
+    <meta property="og:type" content="website">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Nuestra Boda | Ana & Carlos">
+    <meta name="twitter:description" content="¡Nos casamos! Estás cordialmente invitado a celebrar con nosotros este día tan especial.">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80">
+
+    <!-- Google Fonts: Cormorant Garamond, Great Vibes y Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2C2825', /* Carbón Elegante (basado en imágenes) */
+                        accent: '#A68B5B', /* Dorado Bronce MATE */
+                        paper: '#F2EFE8', /* Beige Cálido de las fotos */
+                        textmain: '#1A1A1A',
+                        spotify: '#121212',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        script: ['"Great Vibes"', 'cursive'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Estilos Personalizados para el Sobre y Animaciones -->
+    <style>
+        body {
+            background-color: #F2EFE8;
+            color: #2C2825;
+            overflow-x: hidden;
+            overscroll-behavior-y: none;
+        }
+
+        .no-scroll {
+            overflow: hidden !important;
+        }
+
+        /* --- Físicas del Sobre 3D --- */
+        #envelope-container {
+            perspective: 1200px;
+        }
+
+        #envelope-flap {
+            transform-origin: top;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .flap-open {
+            transform: rotateX(180deg) !important;
+            z-index: 10 !important;
+        }
+
+        #envelope-card {
+            transition: transform 0.8s ease-in-out, z-index 0s;
+        }
+
+        .wax-seal {
+            backface-visibility: hidden;
+        }
+
+        /* --- Animaciones de la Invitación --- */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Diseños Premium */
+        .arch-image { border-radius: 150px 150px 0 0; object-fit: cover; }
+        .arch-border { border-radius: 150px 150px 0 0; }
+        
+        .gold-line {
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, transparent, #A68B5B, transparent);
+            margin: 0 auto;
+        }
+
+        /* Estilos Spotify Overlay */
+        .spotify-container {
+            width: 100%;
+            max-width: 320px;
+            margin-top: 25px; 
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+            z-index: 110;
+        }
+
+        /* Estilo para los botones tipo "Add to Calendar" de la imagen */
+        .btn-outline {
+            background-color: #FFFFFF;
+            border: 1px solid #E5E7EB;
+            color: #1A1A1A;
+            transition: all 0.3s ease;
+        }
+        .btn-outline:hover {
+            border-color: #A68B5B;
+            background-color: #F9FAFB;
+        }
+
+        /* --- ESTILOS NUEVOS PARA EL SPINNER Y SCROLLBAR DEL FORMULARIO --- */
+        .loader {
+            border: 3px solid #f3f3f3; border-top: 3px solid #A68B5B; border-radius: 50%;
+            width: 20px; height: 20px; animation: spin 1s linear infinite; display: inline-block;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #A68B5B; border-radius: 4px; }
+    </style>
+</head>
+<body class="font-sans antialiased no-scroll selection:bg-accent selection:text-white">
+
+    <!-- ========================================== -->
+    <!-- 1. SISTEMA DE SOBRE INTERACTIVO (Envelope) -->
+    <!-- ========================================== -->
+    <div id="envelope-wrapper" class="fixed inset-0 z-[100] bg-[#1A1A1A] flex flex-col items-center justify-center touch-none transition-opacity duration-1000 p-4">
+        
+        <!-- Contenedor del sobre -->
+        <div id="envelope-container" class="relative w-full max-w-[500px] aspect-[500/350] cursor-pointer" onclick="abrirSobre()">
+            
+            <!-- Parte Trasera del Sobre -->
+            <div class="absolute inset-0 bg-[#D4CEC3] shadow-inner rounded-sm"></div>
+            
+            <!-- La Tarjeta de Invitación (Está por dentro) -->
+            <div id="envelope-card" class="absolute left-2 right-2 top-2 bottom-2 bg-paper shadow-md flex flex-col items-center justify-center p-6 rounded-sm border border-accent/20 z-10">
+                <div class="absolute inset-2 border border-accent/10"></div>
+                <span class="font-script text-5xl text-accent mb-4 text-center leading-none">Nuestra <br class="md:hidden">Boda</span>
+                <h1 class="font-serif text-4xl md:text-5xl text-primary uppercase tracking-widest text-center whitespace-nowrap">A & C</h1>
+            </div>
+            
+            <!-- Bolsillo Frontal del Sobre -->
+            <div class="absolute inset-0 z-30 pointer-events-none drop-shadow-[0_-5px_5px_rgba(0,0,0,0.05)]">
+                <div class="absolute inset-0 bg-[#E5E1D5] rounded-sm" style="clip-path: polygon(0 0, 0 100%, 50% 55%);"></div>
+                <div class="absolute inset-0 bg-[#E5E1D5] rounded-sm" style="clip-path: polygon(100% 0, 100% 100%, 50% 55%);"></div>
+                <div class="absolute inset-0 bg-[#EDEAE2] rounded-sm" style="clip-path: polygon(0 100%, 100% 100%, 50% 55%);"></div>
+            </div>
+            
+            <!-- Solapa Superior -->
+            <div id="envelope-flap" class="absolute top-0 left-0 w-full h-full z-40 pointer-events-none drop-shadow-lg">
+                <div class="absolute inset-0 bg-[#E8E4D9] rounded-sm" style="clip-path: polygon(0 0, 100% 0, 50% 55%);"></div>
+                
+                <!-- Sello de Cera -->
+                <div class="wax-seal absolute left-1/2 top-[55%] -translate-x-1/2 -translate-y-1/2 w-14 h-14 bg-[#A68B5B] rounded-full shadow-lg flex items-center justify-center border-2 border-[#8E7B68]">
+                    <div class="absolute inset-0 rounded-full border border-white/20 m-1"></div>
+                    <span class="font-script text-white text-2xl drop-shadow-md">A&C</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- REPRODUCTOR DE AUDIO PERSONALIZADO (Estilo Spotify) -->
+        <div class="spotify-container animate-fade-in relative bg-[#282828] text-white flex flex-col justify-between overflow-hidden h-[152px]">
+            <!-- Fondo difuminado para dar efecto premium -->
+            <div class="absolute inset-0 z-0 opacity-30 blur-2xl scale-125" style="background-image: url('https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80'); background-size: cover; background-position: center;"></div>
+            
+            <!-- Información de la canción -->
+            <div class="relative z-10 flex items-center p-3 gap-3">
+                <img src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Album Art" class="w-[72px] h-[72px] rounded-md shadow-md object-cover">
+                <div class="flex-1 min-w-0">
+                    <h4 class="font-sans font-bold text-base truncate drop-shadow-md">Nuestra Canción</h4>
+                    <p class="font-sans text-sm text-gray-300 truncate drop-shadow-md">Artista Favorito</p>
+                </div>
+                <div class="text-[#1DB954] mr-1">
+                    <i class="fa-brands fa-spotify text-[28px] drop-shadow-md"></i>
+                </div>
+            </div>
+
+            <!-- Controles y Barra de progreso -->
+            <div class="relative z-10 bg-black/40 p-3 pt-2 w-full flex flex-col gap-2">
+                <div class="flex items-center justify-between w-full">
+                    <span id="currentTime" class="text-xs text-gray-300 font-sans w-8">0:00</span>
+                    
+                    <!-- Botones de Control -->
+                    <div class="flex items-center gap-5">
+                        <button class="text-gray-400 hover:text-white transition"><i class="fa-solid fa-backward-step"></i></button>
+                        <button id="playPauseBtn" onclick="togglePlay(event)" class="w-9 h-9 rounded-full bg-[#1DB954] text-black flex items-center justify-center hover:scale-105 hover:bg-[#1ed760] transition-transform shadow-lg cursor-pointer">
+                            <i id="playIcon" class="fa-solid fa-play ml-0.5 text-sm"></i>
+                        </button>
+                        <button class="text-gray-400 hover:text-white transition"><i class="fa-solid fa-forward-step"></i></button>
+                    </div>
+
+                    <span id="duration" class="text-xs text-gray-300 font-sans w-8 text-right">0:00</span>
+                </div>
+
+                <!-- Barra -->
+                <div class="h-1.5 bg-gray-600/50 rounded-full w-full relative cursor-pointer group mt-1" id="progressContainer" onclick="seekAudio(event)">
+                    <div id="progressBar" class="absolute top-0 left-0 h-full bg-[#1DB954] rounded-full w-0 group-hover:bg-[#1ed760] transition-colors"></div>
+                    <div id="progressHandle" class="absolute top-1/2 -translate-y-1/2 -ml-1.5 w-3 h-3 bg-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity shadow-sm" style="left: 0%;"></div>
+                </div>
+            </div>
+
+            <!-- Audio Local -->
+            <audio id="localAudio" loop>
+                <!-- AQUÍ VA EL NOMBRE EXACTO DE TU ARCHIVO LOCAL (Ejemplo) -->
+                <source src="audio-ejemplo.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <div id="env-instructions" class="mt-6 text-center transition-opacity duration-500 z-50 pointer-events-none">
+            <p class="text-accent/80 font-sans text-xs uppercase tracking-[0.2em] animate-pulse mb-2">Toca el sobre o desliza hacia arriba</p>
+            <i class="fa-solid fa-chevron-up text-accent/60 animate-bounce"></i>
+        </div>
+    </div>
+
+
+    <!-- ========================================== -->
+    <!-- 2. CONTENIDO PRINCIPAL DE LA INVITACIÓN    -->
+    <!-- ========================================== -->
+    <main id="main-content" class="hidden opacity-0 transition-opacity duration-1000 relative">
+        
+        <!-- Indicador superior -->
+        <div class="absolute top-0 left-0 w-full h-24 bg-gradient-to-b from-paper to-transparent z-50 flex items-start justify-center pt-4 pointer-events-none opacity-0 md:opacity-100" id="close-indicator">
+            <p class="text-primary/40 text-xs font-sans tracking-[0.2em] uppercase flex items-center gap-2">
+                <i class="fa-solid fa-chevron-down"></i> Desliza para guardar
+            </p>
+        </div>
+
+        <!-- Sección del Contador -->
+        <section class="pt-24 pb-12 bg-[#EAE7DF] px-4 flex flex-col items-center justify-center min-h-[35vh]">
+            <div class="max-w-3xl mx-auto text-center fade-in-up">
+                <div class="flex justify-center items-center gap-2 md:gap-4" id="countdown">
+                    <!-- Días -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-[18vw] h-[22vw] max-w-[80px] max-h-[90px] bg-white rounded-lg flex items-center justify-center shadow-sm">
+                            <span id="days" class="font-sans text-3xl md:text-5xl font-light text-primary">00</span>
+                        </div>
+                        <span class="font-script text-xl md:text-2xl text-accent mt-2">Días</span>
+                    </div>
+                    <!-- Horas -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-[18vw] h-[22vw] max-w-[80px] max-h-[90px] bg-white rounded-lg flex items-center justify-center shadow-sm">
+                            <span id="hours" class="font-sans text-3xl md:text-5xl font-light text-primary">00</span>
+                        </div>
+                        <span class="font-script text-xl md:text-2xl text-accent mt-2">Horas</span>
+                    </div>
+                    <!-- Minutos -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-[18vw] h-[22vw] max-w-[80px] max-h-[90px] bg-white rounded-lg flex items-center justify-center shadow-sm">
+                            <span id="minutes" class="font-sans text-3xl md:text-5xl font-light text-primary">00</span>
+                        </div>
+                        <span class="font-script text-xl md:text-2xl text-accent mt-2">Minutos</span>
+                    </div>
+                    <!-- Segundos -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-[18vw] h-[22vw] max-w-[80px] max-h-[90px] bg-white rounded-lg flex items-center justify-center shadow-sm">
+                            <span id="seconds" class="font-sans text-3xl md:text-5xl font-light text-primary">00</span>
+                        </div>
+                        <span class="font-script text-xl md:text-2xl text-accent mt-2">Segundos</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hero Section -->
+        <section class="relative h-[90vh] md:h-screen w-full flex flex-col items-center justify-start pt-[8vh] md:pt-[10vh] overflow-hidden">
+            <div class="absolute inset-0 w-full h-full">
+                <!-- Imagen de Pareja de Ejemplo (Unsplash) -->
+                <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Novios" class="w-full h-full object-cover object-center">
+                <div class="absolute inset-0 bg-black/15"></div>
+                <div class="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-black/60 via-black/10 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 w-full h-1/3 bg-gradient-to-t from-primary/80 to-transparent"></div>
+            </div>
+
+            <div class="relative z-10 text-center px-4 fade-in-up flex flex-col items-center">
+                <h1 class="font-script text-6xl md:text-7xl text-white drop-shadow-lg -mb-1">Ana y</h1>
+                <h1 class="font-script text-6xl md:text-7xl text-white drop-shadow-lg mb-2">Carlos</h1>
+                <p class="font-serif text-lg md:text-xl text-white tracking-[0.3em] uppercase drop-shadow-md mt-1">15 / Noviembre / 2026</p>
+            </div>
+            
+            <div class="absolute bottom-8 text-center w-full fade-in-up delay-300">
+                <i class="fa-solid fa-chevron-down text-white/70 animate-bounce text-xl"></i>
+            </div>
+        </section>
+
+        <!-- Cita Bíblica y Código de Vestimenta -->
+        <section class="py-24 px-6 text-center bg-paper">
+            <div class="max-w-2xl mx-auto fade-in-up">
+                <div class="gold-line mb-10"></div>
+                <p class="font-serif italic text-2xl md:text-3xl text-primary leading-relaxed mb-12">
+                    "Y ahora permanecen la fe, la esperanza y el amor, estos tres; pero el mayor de ellos es el amor."
+                </p>
+
+                <div class="max-w-md mx-auto bg-white p-12 border border-accent/10 shadow-[0_10px_40px_rgba(0,0,0,0.03)] fade-in-up mt-12 mb-10">
+                    <div class="flex justify-center gap-4 text-accent text-3xl mb-6"><i class="fa-solid fa-user-tie"></i><i class="fa-solid fa-person-dress"></i></div>
+                    <h2 class="font-serif text-3xl text-primary mb-2 uppercase tracking-widest">Código de vestimenta</h2>
+                    <h3 class="font-sans text-sm tracking-[0.2em] text-accent font-semibold mb-6 uppercase">Formal</h3>
+                    <p class="font-sans text-sm text-gray-600 mb-8 leading-relaxed">No usar color blanco, colores claros ni rojo.</p>
+                    
+                    <button onclick="openDressCodeModal()" class="font-serif text-primary text-lg transition hover:text-accent underline decoration-accent decoration-1 underline-offset-4">
+                        Ver ejemplo de vestimenta
+                    </button>
+                </div>
+
+                <div class="gold-line mt-12"></div>
+            </div>
+
+            <div class="max-w-[95%] md:max-w-lg mx-auto mt-20 fade-in-up relative">
+                <div class="bg-white p-4 pb-10 md:p-6 md:pb-12 shadow-[0_20px_50px_rgba(0,0,0,0.08)] rounded-sm transform rotate-[-1deg] transition-transform hover:rotate-0 duration-500">
+                    <div class="absolute -top-3 right-8 w-16 h-5 bg-[#D4C3B1] opacity-70 shadow-sm rotate-[3deg] z-10"></div>
+                    <!-- Foto de Nosotros Ejemplo -->
+                    <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Nosotros" class="w-full h-auto object-cover border border-gray-50">
+                    <p class="font-script text-3xl md:text-4xl text-primary leading-relaxed mt-8 px-2 text-center">
+                        La magia de la conexión, La suerte de coincidir, El esfuerzo de permanecer Y la bendición de ser un <br><span class="text-4xl md:text-5xl inline-block mt-3 text-accent">Nosotros.</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dónde y Cuándo -->
+        <section class="py-28 bg-white px-4 relative">
+            <div class="max-w-5xl mx-auto text-center">
+                <span class="font-script text-5xl text-accent">Acompáñanos</span>
+                <h2 class="font-serif text-4xl md:text-5xl text-primary mt-2 mb-20 uppercase tracking-widest">Dónde & Cuándo</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-20 md:gap-12">
+                    <!-- Ceremonia -->
+                    <div class="flex flex-col items-center fade-in-up group">
+                        <div class="w-full max-w-[320px] aspect-[4/5] p-2 border border-accent/20 arch-border mb-8 relative">
+                            <!-- Foto Iglesia Ejemplo -->
+                            <img src="https://images.unsplash.com/photo-1544124499-58912cbddaad?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full arch-image transition-transform duration-700 group-hover:scale-105" alt="Iglesia">
+                            <div class="absolute -bottom-6 left-1/2 transform -translate-x-1/2 w-14 h-14 bg-white rounded-full border border-accent/30 flex items-center justify-center text-accent shadow-md z-10">
+                                <i class="fa-solid fa-church text-xl"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-serif text-3xl text-primary mt-4 mb-2">Ceremonia Religiosa</h3>
+                        <p class="font-sans text-sm font-semibold tracking-[0.2em] text-accent mb-4 uppercase">06:00 PM</p>
+                        <p class="font-serif text-2xl text-textmain mb-1">Catedral del Sagrado Corazón</p>
+                        <p class="font-sans text-sm text-gray-500 mb-8 max-w-xs leading-relaxed">Ciudad de México, CDMX</p>
+                        <div class="w-full max-w-[320px] shadow-sm rounded-lg overflow-hidden border border-accent/10 mb-6">
+                            <!-- Google Maps Iframe genérico -->
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d120400.08984950454!2d-99.25621404176377!3d19.43260773995811!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85ce0026db097507%3A0x54061076265ee841!2sCiudad%20de%20M%C3%A9xico%2C%20CDMX!5e0!3m2!1ses!2smx!4v1700000000000!5m2!1ses!2smx" width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                        <a href="https://maps.google.com/?q=Catedral+de+la+Ciudad+de+Mexico" target="_blank" class="btn-outline px-10 py-3 font-serif tracking-widest uppercase text-xs">Abrir Mapa</a>
+                    </div>
+
+                    <!-- Recepción -->
+                    <div class="flex flex-col items-center fade-in-up delay-100 group mt-10 md:mt-0">
+                        <div class="w-full max-w-[320px] aspect-[4/5] p-2 border border-accent/20 arch-border mb-8 relative">
+                            <!-- Foto Recepción Ejemplo -->
+                            <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full arch-image transition-transform duration-700 group-hover:scale-105" alt="Recepción">
+                            <div class="absolute -bottom-6 left-1/2 transform -translate-x-1/2 w-14 h-14 bg-white rounded-full border border-accent/30 flex items-center justify-center text-accent shadow-md z-10">
+                                <i class="fa-solid fa-champagne-glasses text-xl"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-serif text-3xl text-primary mt-4 mb-2">Recepción</h3>
+                        <p class="font-sans text-sm font-semibold tracking-[0.2em] text-accent mb-4 uppercase">07:30 PM</p>
+                        <p class="font-serif text-2xl text-textmain mb-1">Hacienda La Ilusión</p>
+                        <p class="font-sans text-sm text-gray-500 mb-8 max-w-xs leading-relaxed">Estado de México, México</p>
+                        <div class="w-full max-w-[320px] shadow-sm rounded-lg overflow-hidden border border-accent/10 mb-6">
+                            <!-- Google Maps Iframe genérico -->
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d120400.08984950454!2d-99.25621404176377!3d19.43260773995811!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85ce0026db097507%3A0x54061076265ee841!2sCiudad%20de%20M%C3%A9xico%2C%20CDMX!5e0!3m2!1ses!2smx!4v1700000000000!5m2!1ses!2smx" width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                        <a href="https://maps.google.com/?q=Hacienda+Ciudad+de+Mexico" target="_blank" class="btn-outline px-10 py-3 font-serif tracking-widest uppercase text-xs">Abrir Mapa</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Itinerario -->
+        <section class="py-28 bg-paper px-4">
+            <div class="max-w-2xl mx-auto">
+                <div class="text-center mb-20 fade-in-up">
+                    <span class="font-script text-5xl text-accent">Programa</span>
+                    <h2 class="font-serif text-4xl text-primary mt-2 uppercase tracking-widest">Itinerario</h2>
+                </div>
+                
+                <div class="relative border-l border-accent/20 ml-6 md:mx-auto md:border-l-0 space-y-16">
+                    <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-[1px] bg-accent/20 transform -translate-x-1/2"></div>
+                    
+                    <!-- Ceremonia -->
+                    <div class="relative pl-8 md:pl-0 md:flex md:items-center md:justify-between fade-in-up">
+                        <div class="md:w-5/12 md:text-right md:pr-10">
+                            <h3 class="font-serif text-2xl text-primary">Ceremonia Religiosa</h3>
+                            <p class="font-sans text-sm text-gray-500 mt-2">El momento del Sí.</p>
+                        </div>
+                        <div class="absolute -left-[17px] top-1 md:static md:w-2/12 flex justify-center z-10">
+                            <div class="w-8 h-8 bg-white rounded-full border border-accent/40 flex items-center justify-center text-accent"><i class="fa-solid fa-church text-xs"></i></div>
+                        </div>
+                        <div class="md:w-5/12 md:pl-10"><p class="font-sans font-semibold tracking-widest text-primary text-sm mt-1 md:mt-0">06:00 PM</p></div>
+                    </div>
+
+                    <!-- Recepción -->
+                    <div class="relative pl-8 md:pl-0 md:flex md:items-center md:justify-between fade-in-up">
+                        <div class="md:w-5/12 md:text-right md:pr-10 md:order-1 order-3"><p class="font-sans font-semibold tracking-widest text-primary text-sm mt-1 md:mt-0">07:30 PM</p></div>
+                        <div class="absolute -left-[17px] top-1 md:static md:w-2/12 flex justify-center z-10 md:order-2 order-2">
+                            <div class="w-8 h-8 bg-white rounded-full border border-accent/40 flex items-center justify-center text-accent"><i class="fa-solid fa-champagne-glasses text-xs"></i></div>
+                        </div>
+                        <div class="md:w-5/12 md:pl-10 md:order-3 order-1">
+                            <h3 class="font-serif text-2xl text-primary">Recepción</h3>
+                            <p class="font-sans text-sm text-gray-500 mt-2">Llegada al salón.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Baile -->
+                    <div class="relative pl-8 md:pl-0 md:flex md:items-center md:justify-between fade-in-up">
+                        <div class="md:w-5/12 md:text-right md:pr-10">
+                            <h3 class="font-serif text-2xl text-primary">Baile de Novios</h3>
+                            <p class="font-sans text-sm text-gray-500 mt-2">Nuestro primer baile.</p>
+                        </div>
+                        <div class="absolute -left-[17px] top-1 md:static md:w-2/12 flex justify-center z-10">
+                            <div class="w-8 h-8 bg-white rounded-full border border-accent/40 flex items-center justify-center text-accent"><i class="fa-solid fa-music text-xs"></i></div>
+                        </div>
+                        <div class="md:w-5/12 md:pl-10"><p class="font-sans font-semibold tracking-widest text-primary text-sm mt-1 md:mt-0">10:30 PM</p></div>
+                    </div>
+                    
+                    <!-- Fin -->
+                    <div class="relative pl-8 md:pl-0 md:flex md:items-center md:justify-between fade-in-up">
+                        <div class="md:w-5/12 md:text-right md:pr-10 md:order-1 order-3"><p class="font-sans font-semibold tracking-widest text-primary text-sm mt-1 md:mt-0">02:00 AM</p></div>
+                        <div class="absolute -left-[17px] top-1 md:static md:w-2/12 flex justify-center z-10 md:order-2 order-2">
+                            <div class="w-8 h-8 bg-white rounded-full border border-accent/40 flex items-center justify-center text-accent"><i class="fa-solid fa-moon text-xs"></i></div>
+                        </div>
+                        <div class="md:w-5/12 md:pl-10 md:order-3 order-1">
+                            <h3 class="font-serif text-2xl text-primary">Fin de Fiesta</h3>
+                            <p class="font-sans text-sm text-gray-500 mt-2">Gracias por acompañarnos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN NUEVA: Captura el Momento -->
+        <section class="py-24 bg-[#EAE7DF] px-4 text-center border-t border-b border-accent/10">
+            <div class="max-w-2xl mx-auto fade-in-up">
+                <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-md border border-accent/20">
+                    <i class="fa-solid fa-camera-retro text-2xl text-accent"></i>
+                </div>
+                <h2 class="font-script text-5xl md:text-6xl text-primary mb-4">Captura el momento</h2>
+                <p class="font-sans text-sm md:text-base text-gray-600 mb-10 leading-relaxed max-w-md mx-auto">
+                    Ayúdanos a guardar los mejores recuerdos de este día. Sube tus fotos y videos a nuestra carpeta compartida.
+                </p>
+                <button onclick="openPhotoFolder()" class="btn-outline px-10 py-4 font-serif tracking-widest uppercase text-xs shadow-md bg-white flex items-center justify-center mx-auto gap-3 rounded-sm transition-transform hover:scale-105">
+                    <i class="fa-solid fa-cloud-arrow-up text-lg"></i> Subir Fotos
+                </button>
+            </div>
+        </section>
+
+        <!-- Mesa de Regalos -->
+        <section class="py-28 bg-white px-4 relative">
+            <div class="max-w-4xl mx-auto text-center fade-in-up">
+                <h2 class="font-script text-6xl text-primary mb-6 flex items-center justify-center gap-4">
+                    Mesa de regalos <i class="fa-solid fa-gift text-3xl text-accent/60"></i>
+                </h2>
+                <p class="font-serif italic text-xl md:text-2xl text-primary/80 mb-14 max-w-2xl mx-auto leading-relaxed px-4">
+                    El mejor regalo que nos pueden dar es contar con su presencia. Pero si gustas obsequiarnos dejaremos esta referencia:
+                </p>
+                <!-- Tarjeta Banco Ajustada -->
+                <div class="bg-[#F8F6F1] border border-accent/10 rounded-lg shadow-[0_15px_40px_rgba(0,0,0,0.04)] p-8 md:p-10 flex items-center justify-center flex-wrap gap-8 md:gap-12 max-w-lg mx-auto relative">
+                    <div class="text-[#072146] font-sans font-black text-4xl md:text-5xl tracking-tighter" style="transform: scaleY(0.9);">
+                        BANCO EJEMPLO
+                    </div>
+                    <div class="flex flex-col items-start text-left relative pl-2">
+                        <span class="font-script text-4xl text-primary -mb-2">Banco Ejemplo</span>
+                        <span id="account-number" class="font-sans text-lg md:text-xl tracking-widest text-primary font-light mb-2 mt-2">1234 5678 9012 3456</span>
+                        <button onclick="copyToClipboard()" class="text-accent hover:text-primary transition transform hover:scale-110 cursor-pointer pt-1" title="Copiar cuenta">
+                            <i class="fa-regular fa-copy text-2xl"></i>
+                        </button>
+                        <p id="copy-msg" class="text-green-600 text-[10px] absolute -bottom-5 right-0 opacity-0 transition-opacity uppercase tracking-widest whitespace-nowrap font-bold">¡Copiado!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RSVP -->
+        <section class="py-28 bg-paper text-center px-4 relative">
+            <div class="max-w-xl mx-auto relative z-10 fade-in-up">
+                <h2 class="font-script text-6xl text-primary mb-4">¡Te esperamos!</h2>
+                <p class="font-sans text-accent text-sm tracking-[0.2em] uppercase mb-12">Por favor confirma antes del 1 de octubre</p>
+                
+                <button onclick="openRSVPForm()" class="btn-outline px-12 py-4 font-serif text-sm tracking-widest uppercase shadow-md flex items-center justify-center mx-auto gap-3">
+                    <i class="fa-solid fa-calendar-check text-lg"></i> Confirmar Asistencia
+                </button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-16 bg-white text-center border-t border-gray-50">
+            <div class="font-script text-5xl text-accent mb-3">Ana & Carlos</div>
+            <p class="font-sans text-[11px] text-gray-400 tracking-[0.4em] uppercase">Gracias por ser parte de nuestra historia</p>
+        </footer>
+    </main>
+
+    <!-- Modal para Ejemplo de Vestimenta -->
+    <div id="dress-code-modal" class="fixed inset-0 z-[200] flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeDressCodeModal()"></div>
+        <div class="relative bg-white p-4 md:p-6 rounded-sm max-w-[85%] md:max-w-md max-h-[90vh] overflow-y-auto shadow-2xl transform scale-95 transition-transform duration-300" id="modal-content">
+            <button onclick="closeDressCodeModal()" class="absolute top-2 right-4 text-3xl text-gray-400 hover:text-primary transition">&times;</button>
+            <h3 class="font-serif text-2xl text-primary mb-4 text-center mt-2">Ejemplo de Vestimenta</h3>
+            <!-- Foto Código de Vestimenta -->
+            <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Ejemplo de código de vestimenta" class="w-full h-auto rounded-sm border border-gray-100 shadow-md">
+        </div>
+    </div>
+
+    <!-- MODAL DE ALERTA PARA FOTOS (Aún no es la fecha) -->
+    <div id="photo-alert-modal" class="fixed inset-0 z-[200] flex items-center justify-center hidden opacity-0 transition-opacity duration-300 p-4">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closePhotoAlert()"></div>
+        <div class="relative bg-white p-8 rounded-sm max-w-sm w-full shadow-2xl transform scale-95 transition-transform duration-300 text-center">
+            <button onclick="closePhotoAlert()" class="absolute top-2 right-4 text-3xl text-gray-400 hover:text-primary transition">&times;</button>
+            <i class="fa-regular fa-clock text-5xl text-accent mb-6 mt-4"></i>
+            <h3 class="font-serif text-3xl text-primary mb-4">Aún no es momento</h3>
+            <p class="font-sans text-sm text-gray-500 mb-8 leading-relaxed">Esta carpeta se abrirá el día de nuestra boda (15 de noviembre). ¡Guarda tus mejores tomas para compartirlas con nosotros!</p>
+            <button onclick="closePhotoAlert()" class="w-full py-3 bg-primary text-white font-serif uppercase tracking-widest text-xs hover:bg-black transition rounded-sm">Entendido</button>
+        </div>
+    </div>
+
+    <!-- MODAL DE RSVP CONECTADO A GOOGLE SHEETS -->
+    <div id="rsvp-modal" class="fixed inset-0 z-[200] flex items-center justify-center hidden opacity-0 transition-opacity duration-300 p-4">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-md"></div>
+        <div class="relative bg-white p-8 md:p-10 rounded-lg max-w-[100%] w-[450px] shadow-2xl transform scale-95 transition-transform duration-300 text-center max-h-[90vh] overflow-y-auto">
+            <button onclick="closeRSVPForm()" class="absolute top-4 right-4 text-3xl text-gray-300 hover:text-primary transition">&times;</button>
+            
+            <h3 class="font-serif text-4xl text-primary mb-6">Confirmación</h3>
+            
+            <!-- Paso 1: Buscar Nombre -->
+            <div id="rsvp-step-1">
+                <p class="font-sans text-sm text-gray-500 mb-6 leading-relaxed">Ingresa tu nombre para buscarte en nuestra lista de invitados.</p>
+                <input type="text" id="rsvp-name-input" placeholder="Ej. Jose Perez" class="w-full p-4 border border-gray-200 rounded-md mb-4 font-sans focus:outline-none focus:ring-1 focus:ring-accent/50 bg-gray-50 text-center" onkeypress="if(event.key === 'Enter') handleGuestSearch()">
+                
+                <button id="btn-search" onclick="handleGuestSearch()" class="w-full py-4 bg-primary text-white font-serif tracking-widest uppercase text-xs hover:bg-black transition shadow-lg flex justify-center items-center h-12">
+                    <span id="btn-search-text">Buscar en lista</span>
+                    <div id="btn-search-loader" class="loader hidden"></div>
+                </button>
+                
+                <p id="rsvp-error" class="text-red-500 text-xs mt-4 hidden italic font-sans">No encontramos tu nombre. Por favor revisa cómo lo escribiste o contáctanos.</p>
+                
+                <!-- Resultados múltiples -->
+                <div id="rsvp-multiple-results" class="hidden mt-6 text-left border-t border-gray-100 pt-4">
+                    <p class="font-sans text-xs text-gray-500 mb-3 uppercase tracking-widest font-semibold">Selecciona tu nombre:</p>
+                    <div id="results-list" class="flex flex-col gap-2 max-h-40 overflow-y-auto pr-2 custom-scrollbar">
+                        <!-- Se llena con JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paso 2: Detalles de Asistencia -->
+            <div id="rsvp-step-2" class="hidden">
+                <h4 id="welcome-guest" class="font-script text-4xl text-accent mb-2">¡Hola!</h4>
+                <p id="welcome-tickets" class="font-sans text-xs text-gray-400 mb-6 uppercase tracking-widest font-semibold">Pases disponibles: <span id="max-tickets-span"></span></p>
+                
+                <p class="font-sans text-sm text-gray-500 mb-6">¿Podremos contar con tu presencia?</p>
+                
+                <div class="flex gap-4 mb-6">
+                    <button onclick="setAttendance(true)" id="btn-asistire" class="flex-1 py-4 border border-accent text-accent font-serif uppercase tracking-widest text-xs hover:bg-accent hover:text-white transition rounded-sm">Asistiré</button>
+                    <button onclick="setAttendance(false)" id="btn-no-asistire" class="flex-1 py-4 border border-gray-300 text-gray-500 font-serif uppercase tracking-widest text-xs hover:bg-gray-100 transition rounded-sm">No asistiré</button>
+                </div>
+
+                <div id="rsvp-guests-count" class="hidden text-left bg-gray-50 p-4 rounded-md border border-gray-100 mb-6">
+                    <label class="block font-sans text-xs text-gray-500 mb-2 uppercase tracking-widest font-semibold">¿Cuántas personas asisten en total?</label>
+                    <select id="guests-select" class="w-full p-3 border border-gray-200 rounded-md font-sans bg-white focus:outline-none focus:border-accent">
+                        <!-- Opciones generadas por JS -->
+                    </select>
+                </div>
+
+                <button id="btn-submit" onclick="submitRSVP()" class="w-full py-4 bg-accent text-white font-serif tracking-widest uppercase text-xs hover:opacity-90 transition hidden shadow-lg flex justify-center items-center h-12 rounded-sm">
+                    <span id="btn-submit-text">Confirmar ahora</span>
+                    <div id="btn-submit-loader" class="loader hidden" style="border-top-color: white; border-color: rgba(255,255,255,0.3); border-top-color: #fff;"></div>
+                </button>
+                <button onclick="resetRSVP()" class="mt-4 text-gray-400 font-sans text-xs underline hover:text-primary transition">Volver a buscar</button>
+            </div>
+
+            <!-- Paso 3: Éxito -->
+            <div id="rsvp-step-3" class="hidden py-6">
+                <i class="fa-solid fa-heart text-accent/40 text-6xl mb-6 animate-pulse"></i>
+                <h4 class="font-script text-5xl text-primary mb-4" id="success-title">¡Gracias!</h4>
+                <p class="font-sans text-sm text-gray-500 leading-relaxed" id="success-msg">Tu respuesta ha sido guardada con éxito.<br>¡Estamos ansiosos por verte!</p>
+                <button onclick="closeRSVPForm()" class="mt-10 text-accent font-serif uppercase tracking-widest text-[11px] border border-accent px-6 py-2 rounded-full hover:bg-accent hover:text-white transition">Cerrar ventana</button>
+            </div>
+
+            <!-- Paso 4: Cerrado (Día del evento) -->
+            <div id="rsvp-closed" class="hidden py-6">
+                <i class="fa-solid fa-lock text-accent/40 text-6xl mb-6"></i>
+                <h4 class="font-script text-5xl text-primary mb-4">Cerrado</h4>
+                <p class="font-sans text-sm text-gray-500 leading-relaxed">El periodo para confirmar asistencia ha finalizado.<br>¡Llegó el gran día!</p>
+                <button onclick="closeRSVPForm()" class="mt-10 text-accent font-serif uppercase tracking-widest text-[11px] border border-accent px-6 py-2 rounded-full hover:bg-accent hover:text-white transition">Cerrar ventana</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===============================================
+        // URL DEL SCRIPT DE GOOGLE (¡AQUÍ PEGAS TU URL!)
+        // ===============================================
+        const GOOGLE_SCRIPT_URL = "PEGAR_AQUI_LA_URL_DE_TU_WEB_APP_DE_GOOGLE"; 
+
+        // Variables Globales RSVP
+        let selectedGuest = null;
+        let isAttending = null;
+
+        // ===============================================
+        // LÓGICA DEL REPRODUCTOR DE AUDIO (Estilo Spotify)
+        // ===============================================
+        const audio = document.getElementById('localAudio');
+        const playIcon = document.getElementById('playIcon');
+        const progressBar = document.getElementById('progressBar');
+        const progressHandle = document.getElementById('progressHandle');
+        const currentTimeEl = document.getElementById('currentTime');
+        const durationEl = document.getElementById('duration');
+        const progressContainer = document.getElementById('progressContainer');
+        let isPlaying = false;
+
+        function togglePlay(event) {
+            event.stopPropagation();
+            if (isPlaying) {
+                audio.pause();
+                playIcon.classList.remove('fa-pause');
+                playIcon.classList.add('fa-play');
+                playIcon.classList.add('ml-0.5');
+            } else {
+                audio.play().catch(e => console.log("Bloqueado por el navegador:", e));
+                playIcon.classList.remove('fa-play');
+                playIcon.classList.remove('ml-0.5');
+                playIcon.classList.add('fa-pause');
+            }
+            isPlaying = !isPlaying;
+        }
+
+        audio.addEventListener('timeupdate', () => {
+            if(audio.duration) {
+                const progressPercent = (audio.currentTime / audio.duration) * 100;
+                progressBar.style.width = `${progressPercent}%`;
+                progressHandle.style.left = `${progressPercent}%`;
+                currentTimeEl.textContent = formatTime(audio.currentTime);
+            }
+        });
+
+        audio.addEventListener('loadedmetadata', () => {
+            durationEl.textContent = formatTime(audio.duration);
+        });
+
+        function seekAudio(e) {
+            e.stopPropagation();
+            const width = progressContainer.clientWidth;
+            const clickX = e.offsetX;
+            const duration = audio.duration;
+            audio.currentTime = (clickX / width) * duration;
+        }
+
+        function formatTime(seconds) {
+            if (isNaN(seconds)) return "0:00";
+            const min = Math.floor(seconds / 60);
+            const sec = Math.floor(seconds % 60);
+            return `${min}:${sec < 10 ? '0' : ''}${sec}`;
+        }
+
+        // ===============================================
+        // LÓGICA DEL SOBRE
+        // ===============================================
+        let sobreAbierto = false;
+        let isAnimating = false;
+        let touchStartY = 0; 
+
+        const flap = document.getElementById('envelope-flap');
+        const card = document.getElementById('envelope-card');
+        const wrapper = document.getElementById('envelope-wrapper');
+        const mainContent = document.getElementById('main-content');
+        const instructions = document.getElementById('env-instructions');
+        
+        const dressCodeModal = document.getElementById('dress-code-modal');
+        const rsvpModal = document.getElementById('rsvp-modal');
+
+        function abrirSobre() {
+            if (sobreAbierto || isAnimating) return;
+            isAnimating = true;
+            flap.classList.add('flap-open');
+            instructions.style.opacity = '0';
+            setTimeout(() => {
+                card.style.zIndex = '40';
+                const moveUpAmount = window.innerWidth < 768 ? '-55vw' : '-220px';
+                card.style.transform = `translateY(${moveUpAmount}) scale(1.05)`;
+                setTimeout(() => {
+                    wrapper.style.opacity = '0';
+                    mainContent.style.display = 'block';
+                    void mainContent.offsetWidth; 
+                    mainContent.classList.remove('opacity-0');
+                    document.body.classList.remove('no-scroll');
+                    setTimeout(() => {
+                        wrapper.style.display = 'none';
+                        sobreAbierto = true;
+                        isAnimating = false;
+                    }, 1000); 
+                }, 700);
+            }, 500); 
+        }
+
+        function cerrarSobre() {
+            if (!sobreAbierto || isAnimating) return;
+            isAnimating = true;
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            document.body.classList.add('no-scroll');
+            mainContent.classList.add('opacity-0');
+            wrapper.style.display = 'flex';
+            void wrapper.offsetWidth; 
+            wrapper.style.opacity = '1';
+            setTimeout(() => {
+                mainContent.style.display = 'none';
+                card.style.transform = 'translateY(0) scale(1)';
+                setTimeout(() => {
+                    card.style.zIndex = '10'; 
+                    flap.classList.remove('flap-open');
+                    setTimeout(() => {
+                        instructions.style.opacity = '1';
+                        sobreAbierto = false;
+                        isAnimating = false;
+                    }, 800);
+                }, 800); 
+            }, 1000); 
+        }
+
+        window.addEventListener('touchstart', e => { touchStartY = e.touches[0].clientY; }, {passive: true});
+        window.addEventListener('touchend', e => {
+            if (isAnimating) return;
+            let touchEndY = e.changedTouches[0].clientY;
+            let swipeDistance = touchEndY - touchStartY;
+            if (!sobreAbierto && swipeDistance < -50) abrirSobre();
+            else if (sobreAbierto && window.scrollY === 0 && swipeDistance > 80) cerrarSobre();
+        });
+
+        window.addEventListener('wheel', e => {
+            if (isAnimating) return;
+            if (!sobreAbierto && e.deltaY > 0) abrirSobre();
+            else if (sobreAbierto && window.scrollY === 0 && e.deltaY < -50) cerrarSobre();
+        });
+
+        // ===============================================
+        // MODALES EXTRAS Y CONTADOR
+        // ===============================================
+        function openDressCodeModal() {
+            dressCodeModal.classList.remove('hidden');
+            setTimeout(() => dressCodeModal.classList.remove('opacity-0'), 10);
+            document.body.classList.add('no-scroll');
+        }
+
+        function closeDressCodeModal() {
+            dressCodeModal.classList.add('opacity-0');
+            setTimeout(() => dressCodeModal.classList.add('hidden'), 300);
+            if (sobreAbierto) document.body.classList.remove('no-scroll');
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+        // --- Contador (15 Noviembre 2026) ---
+        // Recordatorio: En JS los meses empiezan en 0 (Enero=0, Febrero=1... Noviembre=10)
+        const weddingDate = new Date(2026, 10, 15, 18, 0, 0).getTime();
+        const countdownTimer = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+            
+            // Si la fecha ya llegó o pasó
+            if (distance < 0) {
+                clearInterval(countdownTimer);
+                document.getElementById("countdown").innerHTML = `
+                    <div class="text-center animate-pulse">
+                        <span class="font-script text-5xl md:text-6xl text-accent block mb-2">¡Llegó el gran día!</span>
+                        <span class="font-sans text-xs md:text-sm tracking-[0.3em] uppercase text-primary font-semibold">Es hora de celebrar</span>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Si la fecha aún no llega, actualizamos números
+            document.getElementById("days").innerText = Math.floor(distance / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+            document.getElementById("hours").innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+            document.getElementById("minutes").innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+            document.getElementById("seconds").innerText = Math.floor((distance % (1000 * 60)) / 1000).toString().padStart(2, '0');
+        }, 1000);
+
+        function copyToClipboard() {
+            const num = document.getElementById("account-number").innerText;
+            const msg = document.getElementById("copy-msg");
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(num).then(() => {
+                    msg.style.opacity = "1";
+                    setTimeout(() => msg.style.opacity = "0", 2500);
+                });
+            } else {
+                const area = document.createElement("textarea");
+                area.value = num;
+                document.body.appendChild(area); area.select();
+                document.execCommand("copy");
+                document.body.removeChild(area);
+                msg.style.opacity = "1";
+                setTimeout(() => msg.style.opacity = "0", 2500);
+            }
+        }
+
+        // ===============================================
+        // LOGICA PARA CARPETA DE FOTOS
+        // ===============================================
+        const DRIVE_LINK = "https://drive.google.com/drive/folders/TU_CARPETA_DE_EJEMPLO";
+
+        function openPhotoFolder() {
+            // Se define la fecha de apertura: 15 de Noviembre de 2026 a las 00:00:00
+            const eventDate = new Date(2026, 10, 15, 0, 0, 0).getTime();
+            const now = new Date().getTime();
+
+            if (now >= eventDate) {
+                // Si ya es el día de la boda o después, abre el Drive
+                window.open(DRIVE_LINK, '_blank');
+            } else {
+                // Si no, abre el modal de aviso
+                const modal = document.getElementById('photo-alert-modal');
+                modal.classList.remove('hidden');
+                setTimeout(() => modal.classList.remove('opacity-0'), 10);
+                document.body.classList.add('no-scroll');
+            }
+        }
+
+        function closePhotoAlert() {
+            const modal = document.getElementById('photo-alert-modal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                if (sobreAbierto) document.body.classList.remove('no-scroll');
+            }, 300);
+        }
+
+        // ===============================================
+        // LOGICA DE RSVP CON GOOGLE SHEETS
+        // ===============================================
+        function openRSVPForm() {
+            rsvpModal.classList.remove('hidden');
+            setTimeout(() => rsvpModal.classList.remove('opacity-0'), 10);
+            document.body.classList.add('no-scroll');
+            
+            // Verificamos si ya es el día del evento (15 de Noviembre de 2026)
+            const eventDate = new Date(2026, 10, 15, 0, 0, 0).getTime();
+            const now = new Date().getTime();
+            
+            if (now >= eventDate) {
+                // Si ya llegó la fecha, mostrar mensaje de cerrado y ocultar los demás pasos
+                document.getElementById('rsvp-step-1').classList.add('hidden');
+                document.getElementById('rsvp-step-2').classList.add('hidden');
+                document.getElementById('rsvp-step-3').classList.add('hidden');
+                document.getElementById('rsvp-closed').classList.remove('hidden');
+            } else {
+                // Si aún no es la fecha, proceder normal al paso 1
+                resetRSVP();
+            }
+        }
+
+        function closeRSVPForm() {
+            rsvpModal.classList.add('opacity-0');
+            setTimeout(() => {
+                rsvpModal.classList.add('hidden');
+                if (sobreAbierto) document.body.classList.remove('no-scroll');
+            }, 300);
+        }
+
+        function resetRSVP() {
+            document.getElementById('rsvp-step-1').classList.remove('hidden');
+            document.getElementById('rsvp-step-2').classList.add('hidden');
+            document.getElementById('rsvp-step-3').classList.add('hidden');
+            if(document.getElementById('rsvp-closed')) document.getElementById('rsvp-closed').classList.add('hidden');
+            
+            document.getElementById('rsvp-multiple-results').classList.add('hidden');
+            document.getElementById('rsvp-name-input').value = "";
+            document.getElementById('rsvp-error').classList.add('hidden');
+            
+            document.getElementById('btn-search-text').classList.remove('hidden');
+            document.getElementById('btn-search-loader').classList.add('hidden');
+            document.getElementById('btn-search').disabled = false;
+            
+            isAttending = null;
+            selectedGuest = null;
+        }
+
+        // 1. BUSCAR EN GOOGLE SHEETS
+        async function handleGuestSearch() {
+            const nameInput = document.getElementById('rsvp-name-input').value.trim();
+            if(!nameInput) return;
+
+            if(GOOGLE_SCRIPT_URL === "PEGAR_AQUI_LA_URL_DE_TU_WEB_APP_DE_GOOGLE") {
+                // Se simulará la búsqueda para mostrar el diseño
+                simularBusqueda(nameInput);
+                return;
+            }
+
+            mostrarCarga(true, 'btn-search');
+            document.getElementById('rsvp-error').classList.add('hidden');
+            document.getElementById('rsvp-multiple-results').classList.add('hidden');
+
+            try {
+                const response = await fetch(`${GOOGLE_SCRIPT_URL}?name=${encodeURIComponent(nameInput)}`);
+                const results = await response.json();
+                mostrarCarga(false, 'btn-search', 'Buscar en lista');
+
+                if (results.length === 0) {
+                    document.getElementById('rsvp-error').classList.remove('hidden');
+                } else if (results.length === 1) {
+                    seleccionarInvitado(results[0]);
+                } else {
+                    mostrarListaResultados(results);
+                }
+            } catch (error) {
+                console.error("Error buscando:", error);
+                document.getElementById('rsvp-error').innerText = "Hubo un error de conexión. Intenta de nuevo.";
+                document.getElementById('rsvp-error').classList.remove('hidden');
+                mostrarCarga(false, 'btn-search', 'Buscar en lista');
+            }
+        }
+
+        function mostrarListaResultados(results) {
+            const listDiv = document.getElementById('results-list');
+            listDiv.innerHTML = '';
+            results.forEach(guest => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-3 border border-gray-200 rounded hover:border-accent hover:bg-paper transition font-sans text-sm flex justify-between items-center";
+                btn.innerHTML = `<span class="font-semibold text-primary">${guest.name}</span> <span class="text-[10px] text-gray-400 uppercase tracking-widest">${guest.maxGuests} pases</span>`;
+                btn.onclick = () => seleccionarInvitado(guest);
+                listDiv.appendChild(btn);
+            });
+            document.getElementById('rsvp-multiple-results').classList.remove('hidden');
+        }
+
+        function seleccionarInvitado(guest) {
+            selectedGuest = guest;
+            document.getElementById('rsvp-step-1').classList.add('hidden');
+            document.getElementById('rsvp-step-2').classList.remove('hidden');
+            
+            document.getElementById('welcome-guest').innerText = `¡Hola, ${guest.name}!`;
+            document.getElementById('max-tickets-span').innerText = guest.maxGuests;
+            
+            const select = document.getElementById('guests-select');
+            select.innerHTML = '';
+            for(let i = 1; i <= guest.maxGuests; i++) {
+                const opt = document.createElement('option');
+                opt.value = i;
+                opt.innerText = i === 1 ? '1 Persona' : `${i} Personas`;
+                if(i === guest.maxGuests) opt.selected = true;
+                select.appendChild(opt);
+            }
+            
+            document.getElementById('btn-submit').classList.add('hidden');
+            document.getElementById('rsvp-guests-count').classList.add('hidden');
+            document.getElementById('btn-asistire').classList.remove('bg-accent', 'text-white');
+            document.getElementById('btn-no-asistire').classList.remove('bg-gray-200', 'text-black');
+        }
+
+        function setAttendance(attending) {
+            isAttending = attending;
+            const countSection = document.getElementById('rsvp-guests-count');
+            const confirmBtn = document.getElementById('btn-submit');
+            const b1 = document.getElementById('btn-asistire');
+            const b2 = document.getElementById('btn-no-asistire');
+            
+            if (attending) {
+                countSection.classList.remove('hidden');
+                b1.classList.add('bg-accent', 'text-white');
+                b2.classList.remove('bg-gray-800', 'text-white');
+                b2.classList.add('text-gray-500', 'bg-transparent');
+            } else {
+                countSection.classList.add('hidden');
+                b2.classList.add('bg-gray-800', 'text-white', 'border-gray-800');
+                b1.classList.remove('bg-accent', 'text-white');
+            }
+            confirmBtn.classList.remove('hidden');
+        }
+
+        // 2. ENVIAR DATOS A GOOGLE SHEETS
+        async function submitRSVP() {
+            const numGuests = isAttending ? document.getElementById('guests-select').value : 0;
+            const status = isAttending ? "Sí" : "No";
+
+            const payload = {
+                rowIndex: selectedGuest.rowIndex,
+                attendance: status,
+                guests: numGuests
+            };
+
+            if(GOOGLE_SCRIPT_URL === "PEGAR_AQUI_LA_URL_DE_TU_WEB_APP_DE_GOOGLE") {
+                mostrarPasoExito(isAttending);
+                return;
+            }
+
+            mostrarCarga(true, 'btn-submit');
+
+            try {
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    body: JSON.stringify(payload),
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8',
+                    }
+                });
+
+                mostrarCarga(false, 'btn-submit', 'Confirmar ahora');
+                mostrarPasoExito(isAttending);
+                
+            } catch (error) {
+                console.error("Error guardando:", error);
+                alert("Hubo un problema guardando tu confirmación. Por favor intenta de nuevo.");
+                mostrarCarga(false, 'btn-submit', 'Confirmar ahora');
+            }
+        }
+
+        function mostrarPasoExito(asiste) {
+            document.getElementById('rsvp-step-2').classList.add('hidden');
+            document.getElementById('rsvp-step-3').classList.remove('hidden');
+            
+            if(!asiste) {
+                document.getElementById('success-title').innerText = "Lo sentimos";
+                document.getElementById('success-msg').innerHTML = "Lamentamos que no puedas acompañarnos.<br>¡Gracias por avisarnos!";
+            } else {
+                document.getElementById('success-title').innerText = "¡Gracias!";
+                document.getElementById('success-msg').innerHTML = "Tu respuesta ha sido guardada con éxito.<br>¡Estamos ansiosos por verte!";
+            }
+        }
+
+        // Utils
+        function mostrarCarga(isLoading, btnPrefix, defaultText = "") {
+            const btn = document.getElementById(`btn-${btnPrefix.replace('btn-', '')}`);
+            const text = document.getElementById(`${btnPrefix}-text`);
+            const loader = document.getElementById(`${btnPrefix}-loader`);
+            
+            if(isLoading) {
+                btn.disabled = true;
+                text.classList.add('hidden');
+                loader.classList.remove('hidden');
+            } else {
+                btn.disabled = false;
+                text.innerText = defaultText;
+                text.classList.remove('hidden');
+                loader.classList.add('hidden');
+            }
+        }
+
+        function simularBusqueda(name) {
+            mostrarCarga(true, 'btn-search');
+            setTimeout(() => {
+                mostrarCarga(false, 'btn-search', 'Buscar en lista');
+                const lower = name.toLowerCase();
+                if(lower.includes("jose")) {
+                    mostrarListaResultados([
+                        {rowIndex: 2, name: "Jose Perez", maxGuests: 2},
+                        {rowIndex: 3, name: "Jose Rodriguez y Familia", maxGuests: 5}
+                    ]);
+                } else if(lower.length > 2) {
+                    seleccionarInvitado({rowIndex: 4, name: name + " (Simulado)", maxGuests: 2});
+                } else {
+                    document.getElementById('rsvp-error').classList.remove('hidden');
+                }
+            }, 1000);
+        }
+
+    </script>
+</body>
+</html>
